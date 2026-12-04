@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Hammad Tanvir — Professional CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #143d6b;
+      --accent: #1d4ed8;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg-page: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--text);
+      font-size: 9.7pt;
+      line-height: 1.45;
+      padding: 28px 16px;
+    }
+
+    .toolbar {
+      max-width: 850px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tb-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .tb-primary {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    .tb-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+    }
+
+    .cv-sheet {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px 42px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+    }
+
+    /* Header */
+    .cv-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cv-name {
+      font-size: 21pt;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .cv-headline {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: var(--text);
+      margin: 3px 0 6px;
+    }
+
+    .cv-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    .cv-contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    .cv-section {
+      margin-bottom: 13px;
+    }
+
+    .cv-section-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+    }
+
+    p {
+      margin-bottom: 5px;
+    }
+
+    /* Skills Grid */
+    .skills-table {
+      display: grid;
+      gap: 4px;
+      font-size: 9.2pt;
+    }
+
+    .skills-row strong {
+      color: var(--primary);
+    }
+
+    .two-col-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3px 20px;
+      padding-left: 16px;
+      font-size: 9.1pt;
+    }
+
+    /* Experience */
+    .role-block {
+      margin-bottom: 11px;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .role-title {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .role-title span {
+      color: var(--primary);
+    }
+
+    .role-meta {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sub-track {
+      margin-top: 6px;
+      margin-bottom: 4px;
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .sub-track span {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 8.8pt;
+    }
+
+    ul.cv-list {
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 9.2pt;
+    }
+
+    /* Projects */
+    .project-item {
+      margin-bottom: 7px;
+    }
+
+    .project-item-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 9.5pt;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 9.2pt;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .cv-sheet {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Unified Final CV</strong> — Ready for ATS &amp; PDF Export</span>
+    <div class="toolbar-actions">
+      <a href="index.html" class="tb-btn tb-secondary">← Back to Portfolio</a>
+      <button onclick="window.print()" class="tb-btn tb-primary">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="cv-sheet">
+    <!-- Header -->
+    <header class="cv-header">
+      <h1 class="cv-name">Muhammad Hammad Tanvir</h1>
+      <div class="cv-headline">Senior Full Stack .NET Developer | ASP.NET Core • Angular (8–16+) • React • SQL Server • WordPress &amp; Shopify</div>
+      <div class="cv-contact">
+        <span>Faisalabad, Punjab 38000, Pakistan</span>
+        <span>•</span>
+        <span>+92 302 1200092</span>
+        <span>•</span>
+        <a href="mailto:hammadshifa97@gmail.com">hammadshifa97@gmail.com</a>
+        <span>•</span>
+        <span>Open to Relocation: Europe · Gulf · Remote</span>
+      </div>
+    </header>
+
+    <!-- Summary -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">Professional Summary</h2>
+      <p>
+        Results-driven Senior Full Stack Engineer with <strong>5+ years</strong> of experience architecting, developing, and scaling enterprise-grade web, desktop, and eCommerce applications using <strong>ASP.NET Core, C#, Angular (8–16+), React.js, and Microsoft SQL Server (MSSQL)</strong>. Proven track record delivering multi-tenant ERP platforms, custom <strong>WordPress &amp; Shopify</strong> storefronts, and <strong>RFID</strong> inventory/attendance systems end-to-end — from SQL schema design, stored procedure tuning, and RESTful API architecture to responsive standalone Angular/React frontends. Skilled in client-side IndexedDB caching, domain-specific calculation engines, payment gateway integrations (HBL, BAL, PayFast), JWT/RBAC security, and AI-assisted development workflows.
+      </p>
+    </section>
+
+    <!-- Core Technical Skills -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">Core Technical Skills</h2>
+      <div class="skills-table">
+        <div class="skills-row"><strong>Languages &amp; Backend:</strong> C#, ASP.NET Core (3.1–8.0), ASP.NET MVC, ASP.NET Web Forms, Web API, REST / RESTful APIs, LINQ, Node.js, Java-Kotlin, XML</div>
+        <div class="skills-row"><strong>Frontend &amp; Mobile:</strong> Angular (8–16+, Standalone Components), AngularJS, React.js, React Native, Redux, useContext, TypeScript, JavaScript (ES6+), JSX, HTML5, CSS3/SCSS, Bootstrap, jQuery, RxJS, Signals</div>
+        <div class="skills-row"><strong>CMS &amp; eCommerce:</strong> WordPress (Custom Themes &amp; Plugins), Shopify (Custom Storefronts &amp; Themes), Payment Gateways (HBL, BAL, PayFast)</div>
+        <div class="skills-row"><strong>Data &amp; Persistence:</strong> Microsoft SQL Server (MSSQL), Entity Framework Core, T-SQL, Stored Procedures, Triggers, Joins, Indexing, Query Optimization, IndexedDB (AppCacheDB)</div>
+        <div class="skills-row"><strong>Architecture &amp; Security:</strong> Clean Architecture, Multi-Tenancy, Microservices, System Design, JWT Authentication, RBAC, WebSockets, Socket Programming, RFID Desktop &amp; Web Systems</div>
+        <div class="skills-row"><strong>Cloud, DevOps &amp; Tools:</strong> Microsoft Azure (App Services, Azure DevOps), AWS Hosting, GitHub Actions, TFS, Docker, IIS Hosting, Load-Balanced Environments, Git/GitHub, Postman, Swagger/OpenAPI, Agile/Scrum</div>
+      </div>
+    </section>
+
+    <!-- AI & Modern Tech -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">Artificial Intelligence, Automation &amp; Modern Tech</h2>
+      <ul class="two-col-bullets">
+        <li>AI-assisted engineering with ChatGPT, GitHub Copilot, Cursor &amp; Antigravity</li>
+        <li>LLM-based business automation workflows</li>
+        <li>AI-powered product classification &amp; content generation</li>
+        <li>Intelligent order routing &amp; automation systems</li>
+        <li>API-driven ERP integrations</li>
+        <li>Data analytics &amp; business intelligence integrations</li>
+      </ul>
+    </section>
+
+    <!-- Professional Experience -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">Professional Experience</h2>
+
+      <!-- New BringooTech -->
+      <div class="role-block">
+        <div class="role-header">
+          <div class="role-title">Senior Software Engineer (Full Stack .NET &amp; Angular) | <span>New BringooTech</span></div>
+          <div class="role-meta">Jan 2023 – Present | Faisalabad, Pakistan</div>
+        </div>
+        <ul class="cv-list">
+          <li>Architect and lead end-to-end development of multi-tenant enterprise ERP, eCommerce, and desktop/web applications using <strong>Angular (8–16+)</strong>, <strong>AngularJS</strong>, and <strong>ASP.NET Core Web API / C#</strong> across <strong>50+ production tenant deployments</strong>.</li>
+          <li>Rebased and modernized legacy Angular architectures to <strong>Angular 16 standalone components</strong>, strict TypeScript, and modular feature structures, significantly reducing bundle sizes and maintenance overhead.</li>
+          <li>Engineered client-side <strong>IndexedDB caching layer (AppCacheDB)</strong> for master data (Items, Karats, Menus), reducing redundant backend HTTP API requests by <strong>80%</strong> and optimizing low-bandwidth performance.</li>
+          <li>Profiled and tuned <strong>Microsoft SQL Server (MSSQL)</strong> performance by writing and optimizing stored procedures, triggers, joins, and targeted indexes, reducing report and ledger response times from <strong>12s down to &lt;1.5s</strong>.</li>
+          <li>Built custom real-time calculation engines handling complex multi-currency and precious metal conversions (Tola/Masha/Ratti ↔ Grams, Karat purity ratios, Kaat in/out rules, Pakistan vs. Oman regional rules).</li>
+          <li>Integrated bank and third-party payment gateways — including <strong>HBL, BAL, and PayFast</strong> — into checkout and invoicing flows with automated transaction retry state handling and backend order reconciliation.</li>
+          <li>Implemented <strong>JWT authentication</strong>, <strong>role-based access control (RBAC)</strong>, and <strong>WebSocket</strong> integrations for live data marquee syncing across operations dashboards.</li>
+          <li>Designed and developed <strong>RFID desktop and web applications</strong> for real-time asset, attendance, and inventory monitoring, handling <strong>1,000+ daily inventory movements</strong> with zero scanning lag.</li>
+          <li>Managed production publishing, CI/CD pipelines, automated deployments, IIS/cloud hosting, application health monitoring, and mentored junior engineers through code reviews and Agile sprint planning.</li>
+        </ul>
+      </div>
+
+      <!-- TechniSoft -->
+      <div class="role-block">
+        <div class="role-header">
+          <div class="role-title">Software Engineer (Full Stack, ReactJS, WordPress &amp; Shopify) | <span>TechniSoft</span></div>
+          <div class="role-meta">Jan 2021 – Nov 2022 | Lahore &amp; Faisalabad, Pakistan</div>
+        </div>
+
+        <div class="sub-track">Back-end Integration &amp; ASP.NET Core Engineering <span>(Mar 2021 – Nov 2022)</span></div>
+        <ul class="cv-list">
+          <li>Built <strong>ASP.NET Core Web APIs</strong>, REST/RESTful APIs, and internal business applications with CRUD workflows, authentication, and business-rule validation layers for international clients.</li>
+          <li>Utilized JavaScript / Node.js for backend scripting and integrated applications with <strong>Microsoft SQL Server (MSSQL)</strong> using optimized queries and stored procedures.</li>
+          <li>Diagnosed and resolved production bugs across live applications spanning frontend, API, and database layers.</li>
+        </ul>
+
+        <div class="sub-track">ReactJS &amp; Front-End Development <span>(Jan 2021 – Nov 2022)</span></div>
+        <ul class="cv-list">
+          <li>Developed responsive front-end modules in both <strong>Angular</strong> and <strong>React.js (Redux, useContext)</strong>, translating complex UI/UX design mockups into reusable, performant components.</li>
+          <li>Built full-stack &amp; frontend web applications including <strong>iNotebook</strong> (ReactJS, NodeJS, Redux, REST API CRUD notes with auth), <strong>Hotel Booking Website</strong> (city search, pricing, listings, auth, room booking), and <strong>WordCounter App</strong> (word/character/reading-time analytics, email extraction, case formatting).</li>
+        </ul>
+
+        <div class="sub-track">WordPress &amp; Shopify Developer <span>(Jan 2021 – Dec 2021)</span></div>
+        <ul class="cv-list">
+          <li>Delivered and maintained custom <strong>WordPress</strong> and <strong>Shopify</strong> storefront solutions for overseas and local clients, including <strong>Frenzy.pk</strong> (WordPress), <strong>Ocesta.com</strong> (WordPress), <strong>Friscart.com</strong> (WordPress), and <strong>Broncoo.com</strong> (Shopify).</li>
+          <li>Implemented custom themes, plugins, and eCommerce features while ensuring responsive design, cross-browser compatibility, and strong client-facing communication.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Key Projects -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">Key Projects</h2>
+      <div class="project-item">
+        <div class="project-item-title">JewelManager ERP — Multi-Tenant Jewelry &amp; Retail Management Platform (Angular 16, ASP.NET Core, SQL Server)</div>
+        <p>Enterprise ERP covering sales POS, purchase workflows, worker dealing ledgers, RFID tag generation, financial reporting, client-side IndexedDB caching (AppCacheDB), multi-region gold/purity formula engine (Pakistan Tola vs. Oman Rial), and automated barcode/RFID scanning (1,000+ daily movements).</p>
+      </div>
+      <div class="project-item">
+        <div class="project-item-title">eCommerce Platform &amp; Payment Gateway Suite (ASP.NET Core, Angular, HBL, BAL, PayFast)</div>
+        <p>Full-featured online storefront supporting product management, variant pricing, inventory-linked stock counts, admin fulfillment, and secure bank payment gateway integrations with order-status tracking.</p>
+      </div>
+      <div class="project-item">
+        <div class="project-item-title">RFID-Based Attendance &amp; Inventory Tracking System (C# / .NET Desktop &amp; Web, SQL Server)</div>
+        <p>Desktop and web RFID batch-scanning modules for real-time tracking of assets, employee attendance, and inventory, reconciling real-time scans against database stock records asynchronously.</p>
+      </div>
+      <div class="project-item">
+        <div class="project-item-title">Client WordPress &amp; Shopify Storefronts &amp; React Web Apps</div>
+        <p>Delivered live client sites <strong>Frenzy.pk</strong>, <strong>Ocesta.com</strong>, <strong>Friscart.com</strong> (WordPress) and <strong>Broncoo.com</strong> (Shopify), alongside React/Node.js applications (<strong>Hotel Booking Platform</strong>, <strong>iNotebook</strong>, and <strong>WordCounter</strong>).</p>
+      </div>
+    </section>
+
+    <!-- Education & Languages -->
+    <footer class="footer-meta">
+      <div><strong>Education:</strong> BS Software Engineering — Virtual University of Pakistan, Faisalabad (Nov 2020)</div>
+      <div><strong>Languages:</strong> Urdu (Native), English (Professional)</div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Hammad Tanvir — Senior Full Stack .NET &amp; Angular Engineer</title>
+  <meta name="description" content="Portfolio of Muhammad Hammad Tanvir — Senior Full Stack .NET Developer specializing in ASP.NET Core, Angular (8–16+), React, SQL Server, WordPress, Shopify, RFID systems, and AI-assisted automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Fixed Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Muhammad Hammad Tanvir — Home">
+        <span class="brand-name">Muhammad Hammad Tanvir</span>
+        <span class="brand-role">Senior Full Stack .NET &amp; Angular Engineer</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#results" class="nav-link">Results</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cv.html" target="_blank" rel="noopener" class="btn btn-brass btn-sm desktop-cv-btn">View CV</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="menu-icon-bar"></span>
+          <span class="menu-icon-bar"></span>
+          <span class="menu-icon-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Full-Width Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="container mobile-nav" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#work" class="mobile-nav-link">Work</a>
+        <a href="#results" class="mobile-nav-link">Results</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="cv.html" target="_blank" rel="noopener" class="btn btn-brass mobile-cv-btn">View CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-intro hero-animate-1">
+          <p class="hero-kicker">Faisalabad, Pakistan · Open to Europe, Gulf &amp; Remote</p>
+          <h1 class="hero-title">
+            Architecting multi-tenant ERPs, eCommerce &amp; high-throughput .NET systems.
+          </h1>
+          <p class="hero-lead">
+            With 5+ years of full-stack engineering experience, I build production platforms end-to-end — from SQL Server query tuning and ASP.NET Core Web APIs to standalone Angular 16+, React, WordPress, Shopify, and RFID desktop/web applications.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">Explore Selected Work</a>
+            <a href="cv.html" target="_blank" rel="noopener" class="btn btn-outline">View Final CV</a>
+            <a href="#contact" class="btn btn-link">Get in Touch</a>
+          </div>
+        </div>
+
+        <!-- Interactive Tola / Masha / Ratti Converter Card -->
+        <aside class="converter-card hero-animate-2" aria-labelledby="converterTitle">
+          <div class="converter-header">
+            <span class="converter-label">Live Domain Utility · JewelManager ERP</span>
+            <h2 id="converterTitle">Tola / Masha / Ratti Converter</h2>
+            <p class="converter-desc">
+              Real-time precious metal conversion supporting Pakistan traditional weights and international gram purity.
+            </p>
+          </div>
+
+          <div class="converter-controls">
+            <div class="field">
+              <label for="gramsInput">Weight (Grams)</label>
+              <input
+                type="number"
+                id="gramsInput"
+                min="0"
+                step="0.001"
+                value="11.664"
+                inputmode="decimal"
+                placeholder="0.000"
+              />
+            </div>
+
+            <div class="field">
+              <label for="karatSelect">Purity (Karat)</label>
+              <select id="karatSelect">
+                <option value="24" selected>24K (999 Fine)</option>
+                <option value="22">22K (916 Standard)</option>
+                <option value="21">21K (875 Regional)</option>
+                <option value="18">18K (750 Jewelry)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="converter-results" aria-live="polite">
+            <div class="result-row">
+              <span class="result-key">Traditional Weight</span>
+              <span class="result-val" id="tmrOutput">1 Tola · 0 Masha · 0.00 Ratti</span>
+            </div>
+            <div class="result-row">
+              <span class="result-key">Decimal Tola</span>
+              <span class="result-val" id="decimalTolaOutput">1.0000 Tola</span>
+            </div>
+            <div class="result-row">
+              <span class="result-key">Pure Gold (24K Eq.)</span>
+              <span class="result-val" id="pureGoldOutput">11.664 g</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Profile</p>
+          <h2 class="section-title">End-to-end engineering from database schema to production UI</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose">
+            <p>
+              I am a Senior Full Stack .NET Developer specializing in <strong>ASP.NET Core (3.1–8.0)</strong>, <strong>C#</strong>, <strong>Angular (8–16+)</strong>, <strong>React.js</strong>, and <strong>Microsoft SQL Server</strong>. Over the last five years, I have owned features from initial requirements and database modeling through CI/CD deployment and production monitoring.
+            </p>
+            <p>
+              My work spans enterprise multi-tenant ERPs serving 50+ live businesses, client-side IndexedDB caching layers, complex precious-metal and multi-currency calculation engines, bank payment gateway integrations (HBL, BAL, PayFast), RFID desktop and web tracking systems, and custom WordPress &amp; Shopify storefronts.
+            </p>
+          </div>
+
+          <dl class="facts-list">
+            <div class="fact-item">
+              <dt>Education</dt>
+              <dd>BS Software Engineering — Virtual University of Pakistan, Faisalabad (Nov 2020)</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Location &amp; Mobility</dt>
+              <dd>Faisalabad, Punjab 38000, Pakistan · Open to Europe, Gulf &amp; Remote</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Languages</dt>
+              <dd>English (Professional), Urdu (Native)</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Career History</p>
+          <h2 class="section-title">Professional Experience</h2>
+        </div>
+
+        <div class="experience-list">
+          <article class="exp-card">
+            <div class="exp-head">
+              <div>
+                <h3>Senior Software Engineer — New BringooTech</h3>
+                <p class="exp-loc">Faisalabad, Pakistan</p>
+              </div>
+              <span class="exp-dates">Jan 2023 – Present</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Architect and lead end-to-end development of multi-tenant enterprise ERP, eCommerce, and desktop/web applications using Angular (8–16+), AngularJS, and ASP.NET Core Web API across 50+ production tenant deployments.</li>
+              <li>Rebased legacy Angular client architectures to Angular 16 standalone components, strict TypeScript, and modular feature structures, reducing bundle sizes and maintenance overhead.</li>
+              <li>Engineered client-side IndexedDB caching layer (<code>AppCacheDB</code>) for master data (Items, Karats, Menus), cutting redundant HTTP API requests by 80%.</li>
+              <li>Tuned Microsoft SQL Server stored procedures, triggers, joins, and targeted indexes, reducing report and ledger endpoint response times from 12s down to under 1.5s.</li>
+              <li>Built custom real-time calculation engines for precious metal conversions (Tola/Masha/Ratti to Grams, Karat purity ratios, Kaat in/out rules, Pakistan vs. Oman regional rules).</li>
+              <li>Integrated HBL, BAL, and PayFast payment gateways with automated transaction retry handling and backend order reconciliation.</li>
+              <li>Implemented JWT authentication, role-based access control (RBAC), and WebSocket live data marquee syncing across operations dashboards.</li>
+              <li>Designed and developed RFID desktop and web applications for real-time asset, attendance, and inventory tracking handling 1,000+ daily movements with zero lag.</li>
+              <li>Managed production publishing, CI/CD pipelines, application health monitoring, and mentored junior engineers.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-head">
+              <div>
+                <h3>Software Engineer — TechniSoft</h3>
+                <p class="exp-loc">Lahore &amp; Faisalabad, Pakistan</p>
+              </div>
+              <span class="exp-dates">Jan 2021 – Nov 2022</span>
+            </div>
+
+            <div class="sub-tracks">
+              <div class="track-block">
+                <h4>Back-end Integration &amp; ASP.NET Core Engineering <span>(Mar 2021 – Nov 2022)</span></h4>
+                <ul class="exp-bullets">
+                  <li>Built ASP.NET Core Web APIs, RESTful services, and internal business applications with CRUD workflows, authentication, and validation layers for international clients.</li>
+                  <li>Utilized JavaScript/Node.js for backend scripting and integrated Microsoft SQL Server databases with optimized queries and stored procedures.</li>
+                  <li>Diagnosed and resolved production bugs across frontend, API, and database layers.</li>
+                </ul>
+              </div>
+
+              <div class="track-block">
+                <h4>ReactJS &amp; Front-End Development <span>(Jan 2021 – Nov 2022)</span></h4>
+                <ul class="exp-bullets">
+                  <li>Developed responsive front-end modules in Angular and React.js (Redux, useContext), translating complex UI/UX mockups into reusable components.</li>
+                  <li>Built iNotebook (ReactJS, Node.js, Redux CRUD notes with auth), Hotel Booking Website (city search, pricing, listings, room booking), and WordCounter App (text analytics, email extraction, case formatting).</li>
+                </ul>
+              </div>
+
+              <div class="track-block">
+                <h4>WordPress &amp; Shopify Developer <span>(Jan 2021 – Dec 2021)</span></h4>
+                <ul class="exp-bullets">
+                  <li>Delivered and maintained custom WordPress and Shopify storefronts for overseas and local clients: <strong>Frenzy.pk</strong> (WordPress), <strong>Ocesta.com</strong> (WordPress), <strong>Friscart.com</strong> (WordPress), and <strong>Broncoo.com</strong> (Shopify).</li>
+                  <li>Implemented custom themes, plugins, and eCommerce features while ensuring responsive design and cross-browser compatibility.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work / Projects Section -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Selected Work</p>
+          <h2 class="section-title">Featured Projects &amp; Client Deliverables</h2>
+        </div>
+
+        <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-chip active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="enterprise">Enterprise &amp; ERP</button>
+          <button type="button" class="filter-chip" data-filter="rfid">Desktop &amp; RFID</button>
+          <button type="button" class="filter-chip" data-filter="cms">WordPress &amp; Shopify</button>
+          <button type="button" class="filter-chip" data-filter="react">React &amp; Node.js</button>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <article class="work-card" data-category="enterprise">
+            <div class="work-meta">
+              <span>Enterprise ERP</span>
+              <span>50+ Tenants</span>
+            </div>
+            <h3>JewelManager ERP Platform</h3>
+            <p>Multi-tenant jewelry and retail ERP covering sales POS, purchase workflows, worker ledgers, regional gold/purity formulas, and financial reporting.</p>
+            <div class="tag-row">
+              <span>Angular 16</span><span>ASP.NET Core</span><span>MSSQL</span><span>IndexedDB</span>
+            </div>
+            <button type="button" class="work-detail-btn" data-project="jewelmanager">Read case notes</button>
+          </article>
+
+          <article class="work-card" data-category="enterprise">
+            <div class="work-meta">
+              <span>eCommerce &amp; FinTech</span>
+              <span>HBL · BAL · PayFast</span>
+            </div>
+            <h3>eCommerce &amp; Payment Gateway Suite</h3>
+            <p>Online storefront supporting variant pricing, inventory-linked stock counts, admin fulfillment, and resilient multi-bank payment reconciliation.</p>
+            <div class="tag-row">
+              <span>ASP.NET Core</span><span>Angular</span><span>Payment Gateways</span><span>REST API</span>
+            </div>
+            <button type="button" class="work-detail-btn" data-project="ecommerce">Read case notes</button>
+          </article>
+
+          <article class="work-card" data-category="rfid">
+            <div class="work-meta">
+              <span>Desktop &amp; Web</span>
+              <span>1,000+ Scans/Day</span>
+            </div>
+            <h3>RFID Inventory &amp; Attendance System</h3>
+            <p>Automated barcode tag printing and RFID batch-scanning modules for real-time asset, attendance, and stock reconciliation.</p>
+            <div class="tag-row">
+              <span>C# / .NET</span><span>RFID Hardware</span><span>SQL Server</span><span>WebSockets</span>
+            </div>
+            <button type="button" class="work-detail-btn" data-project="rfid">Read case notes</button>
+          </article>
+
+          <article class="work-card" data-category="cms">
+            <div class="work-meta">
+              <span>CMS &amp; eCommerce</span>
+              <span>4 Client Sites</span>
+            </div>
+            <h3>WordPress &amp; Shopify Storefronts</h3>
+            <p>Custom themes, plugins, and storefronts built for Frenzy.pk, Ocesta.com, Friscart.com (WordPress), and Broncoo.com (Shopify).</p>
+            <div class="tag-row">
+              <span>WordPress</span><span>Shopify</span><span>Custom Themes</span><span>Plugins</span>
+            </div>
+            <button type="button" class="work-detail-btn" data-project="cms">Read case notes</button>
+          </article>
+
+          <article class="work-card" data-category="react">
+            <div class="work-meta">
+              <span>Full-Stack Web</span>
+              <span>React + Node.js</span>
+            </div>
+            <h3>Hotel Booking Platform</h3>
+            <p>Interactive hotel booking application with city search, price comparison, listing management, user authentication, and room reservations.</p>
+            <div class="tag-row">
+              <span>ReactJS</span><span>useContext</span><span>Node.js</span><span>Bootstrap</span>
+            </div>
+            <button type="button" class="work-detail-btn" data-project="hotel">Read case notes</button>
+          </article>
+
+          <article class="work-card" data-category="react">
+            <div class="work-meta">
+              <span>Productivity &amp; Utility</span>
+              <span>React + Redux</span>
+            </div>
+            <h3>iNotebook &amp; WordCounter Suite</h3>
+            <p>Authenticated CRUD cloud notes platform (iNotebook) alongside a text analytics and case-formatting utility (WordCounter).</p>
+            <div class="tag-row">
+              <span>ReactJS</span><span>Redux</span><span>Node.js</span><span>REST API</span>
+            </div>
+            <button type="button" class="work-detail-btn" data-project="inotebook">Read case notes</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="section section-alt" id="results">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Measurable Outcomes</p>
+          <h2 class="section-title">Performance, Scale &amp; AI Automation</h2>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-figure">50+</div>
+            <h3>Production Tenant Deployments</h3>
+            <p>Architected multi-tenant isolation, RBAC security, and environment-specific deployment pipelines across live retail businesses.</p>
+          </div>
+          <div class="result-card">
+            <div class="result-figure">80%</div>
+            <h3>Fewer Redundant API Calls</h3>
+            <p>Built client-side IndexedDB caching (<code>AppCacheDB</code>) for master catalogs, keeping low-bandwidth storefronts responsive.</p>
+          </div>
+          <div class="result-card">
+            <div class="result-figure">12s → &lt;1.5s</div>
+            <h3>SQL Server Query Tuning</h3>
+            <p>Rewrote complex stored procedures, triggers, and targeted indexes to accelerate heavy financial ledger reports by over 8x.</p>
+          </div>
+          <div class="result-card">
+            <div class="result-figure">1,000+</div>
+            <h3>Daily RFID Stock Movements</h3>
+            <p>Engineered asynchronous RFID batch scanning and automated barcode tag printing with zero scanning lag.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Capabilities</p>
+          <h2 class="section-title">Technical Stack &amp; Platforms</h2>
+        </div>
+
+        <div class="filter-bar" id="skillFilters" role="tablist" aria-label="Filter skills by category">
+          <button type="button" class="filter-chip active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="backend">Backend &amp; .NET</button>
+          <button type="button" class="filter-chip" data-filter="frontend">Frontend</button>
+          <button type="button" class="filter-chip" data-filter="cms">CMS &amp; eCommerce</button>
+          <button type="button" class="filter-chip" data-filter="data">Data &amp; SQL</button>
+          <button type="button" class="filter-chip" data-filter="ai">AI &amp; Automation</button>
+          <button type="button" class="filter-chip" data-filter="cloud">Cloud &amp; DevOps</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <div class="skill-group" data-category="backend">
+            <h3>Backend &amp; Architecture</h3>
+            <p>C#, ASP.NET Core (3.1–8.0), ASP.NET MVC, ASP.NET Web Forms, Web API, RESTful APIs, LINQ, Node.js, Java-Kotlin, XML, Clean Architecture, Multi-Tenancy, Microservices, JWT, RBAC, WebSockets, Socket Programming.</p>
+          </div>
+          <div class="skill-group" data-category="frontend">
+            <h3>Frontend &amp; Mobile</h3>
+            <p>Angular (8–16+, Standalone Components), AngularJS, React.js, React Native, Redux, useContext, TypeScript, JavaScript (ES6+), JSX, RxJS, Signals, HTML5, CSS3/SCSS, Bootstrap, jQuery.</p>
+          </div>
+          <div class="skill-group" data-category="cms">
+            <h3>CMS, eCommerce &amp; Gateways</h3>
+            <p>WordPress (Custom Themes &amp; Plugins), Shopify (Custom Storefronts &amp; Themes), HBL Payment Gateway, BAL Bank Integration, PayFast, Order Reconciliation.</p>
+          </div>
+          <div class="skill-group" data-category="data">
+            <h3>Data, ORM &amp; Caching</h3>
+            <p>Microsoft SQL Server (MSSQL), Entity Framework Core, T-SQL, Stored Procedures, Triggers, Joins, Indexing, Query Optimization, IndexedDB (AppCacheDB).</p>
+          </div>
+          <div class="skill-group" data-category="ai">
+            <h3>AI &amp; Intelligent Automation</h3>
+            <p>ChatGPT, GitHub Copilot, Cursor, Antigravity, LLM Business Workflows, AI Product Classification &amp; Content Generation, Intelligent Order Routing, API-Driven ERP &amp; BI Integrations.</p>
+          </div>
+          <div class="skill-group" data-category="cloud">
+            <h3>Cloud, DevOps &amp; RFID</h3>
+            <p>Microsoft Azure (App Services, Azure DevOps), AWS Hosting, GitHub Actions, TFS, Docker, IIS Hosting, Load-Balanced Environments, Git/GitHub, Postman, Swagger/OpenAPI, RFID Desktop &amp; Web Systems, Agile/Scrum.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-details">
+          <p class="section-kicker">Contact</p>
+          <h2 class="section-title">Available for Senior Full Stack Roles</h2>
+          <p class="contact-copy">
+            Open to full-time engineering roles and technical consulting across Europe, the Gulf region, and remote teams worldwide.
+          </p>
+
+          <dl class="contact-list">
+            <div class="contact-item">
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:hammadshifa97@gmail.com">hammadshifa97@gmail.com</a>
+                <button type="button" class="copy-btn" data-copy="hammadshifa97@gmail.com">Copy</button>
+              </dd>
+            </div>
+            <div class="contact-item">
+              <dt>Phone</dt>
+              <dd>
+                <a href="tel:+923021200092">+92 302 1200092</a>
+                <button type="button" class="copy-btn" data-copy="+923021200092">Copy</button>
+              </dd>
+            </div>
+            <div class="contact-item">
+              <dt>Location</dt>
+              <dd>Faisalabad, Punjab 38000, Pakistan</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="field">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" name="name" required placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" name="email" required placeholder="you@company.com" />
+          </div>
+          <div class="field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" rows="4" required placeholder="Share role details or project scope..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Muhammad Hammad Tanvir</p>
+      <div class="footer-links">
+        <a href="#hero">Back to top</a>
+        <a href="cv.html" target="_blank" rel="noopener">Final CV</a>
+        <a href="mailto:hammadshifa97@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">Close</button>
+      <p class="section-kicker" id="modalCategory"></p>
+      <h3 id="modalTitle"></h3>
+      <p id="modalSummary"></p>
+      <ul class="exp-bullets" id="modalBullets"></ul>
+      <div class="tag-row" id="modalTags"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
