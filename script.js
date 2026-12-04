@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeaderScroll();
   initMobileMenu();
   initActiveNavLinks();
-  initTolaConverter();
   initFilterGroup('projectFilters', '#workGrid .work-card');
   initFilterGroup('skillFilters', '#skillsGrid .skill-group');
   initProjectModal();
@@ -91,60 +90,6 @@ function initActiveNavLinks() {
   );
 
   sections.forEach((sec) => observer.observe(sec));
-}
-
-function initTolaConverter() {
-  const gramsInput = document.getElementById('gramsInput');
-  const karatSelect = document.getElementById('karatSelect');
-  const tmrOutput = document.getElementById('tmrOutput');
-  const decimalTolaOutput = document.getElementById('decimalTolaOutput');
-  const pureGoldOutput = document.getElementById('pureGoldOutput');
-
-  if (!gramsInput || !karatSelect || !tmrOutput || !decimalTolaOutput || !pureGoldOutput) {
-    return;
-  }
-
-  const GRAMS_PER_TOLA = 11.6638038;
-
-  const updateConversion = () => {
-    const raw = gramsInput.value.trim();
-    const parsedGrams = raw === '' ? 0 : Number.parseFloat(raw);
-    const grams = Number.isFinite(parsedGrams) && parsedGrams > 0 ? parsedGrams : 0;
-    const karat = Number.parseFloat(karatSelect.value) || 24;
-
-    if (grams === 0) {
-      tmrOutput.textContent = '0 Tola · 0 Masha · 0.00 Ratti';
-      decimalTolaOutput.textContent = '0.0000 Tola';
-      pureGoldOutput.textContent = '0.000 g';
-      return;
-    }
-
-    const totalTola = grams / GRAMS_PER_TOLA;
-    let tola = Math.floor(totalTola);
-    const remainingMasha = (totalTola - tola) * 12;
-    let masha = Math.floor(remainingMasha);
-    let ratti = (remainingMasha - masha) * 8;
-
-    // Handle floating-point rounding rollover (e.g., 8.00 Ratti -> +1 Masha)
-    if (ratti >= 7.995) {
-      ratti = 0;
-      masha += 1;
-    }
-    if (masha >= 12) {
-      masha = 0;
-      tola += 1;
-    }
-
-    const pureGrams = (grams * karat) / 24;
-
-    tmrOutput.textContent = `${tola} Tola · ${masha} Masha · ${ratti.toFixed(2)} Ratti`;
-    decimalTolaOutput.textContent = `${totalTola.toFixed(4)} Tola`;
-    pureGoldOutput.textContent = `${pureGrams.toFixed(3)} g`;
-  };
-
-  gramsInput.addEventListener('input', updateConversion);
-  karatSelect.addEventListener('change', updateConversion);
-  updateConversion();
 }
 
 function initFilterGroup(barId, cardSelector) {

@@ -322,18 +322,13 @@ section[id] {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
-  align-items: start;
+  grid-template-columns: 1fr;
+  max-width: 820px;
 }
 
 /* CSS-only entrance enhancement; content remains visible even without JS */
 .hero-animate-1 {
   animation: gentleRise 0.5s ease-out both;
-}
-
-.hero-animate-2 {
-  animation: gentleRise 0.6s ease-out 0.08s both;
 }
 
 @keyframes gentleRise {
@@ -377,44 +372,6 @@ section[id] {
   align-items: center;
 }
 
-/* Converter Card */
-.converter-card {
-  background-color: var(--paper-card);
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--brass);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-
-.converter-label {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--brass-dark);
-  margin-bottom: 6px;
-}
-
-.converter-header h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.converter-desc {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-  margin-bottom: 18px;
-}
-
-.converter-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
 .field {
   display: flex;
   flex-direction: column;
@@ -438,33 +395,6 @@ section[id] {
   color: var(--ink);
   font-family: inherit;
   font-size: 0.95rem;
-}
-
-.converter-results {
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.result-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.result-key {
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-}
-
-.result-val {
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--ink);
 }
 
 /* Sections */
